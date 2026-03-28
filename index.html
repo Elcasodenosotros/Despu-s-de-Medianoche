@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Después de Medianoche</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0608;
+  --surface: #140a0e;
+  --crimson: #8b1a2a;
+  --rose: #c4404a;
+  --blush: #e8808a;
+  --cream: #f5e8e0;
+  --muted: #8c5058;
+  --gold: #c9906e;
+  --deep: #1a080a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--cream); font-family:'Cormorant Garamond',serif; min-height:100vh; overflow-x:hidden; }
+body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); pointer-events:none; z-index:999; opacity:0.5; }
+
+/* COVER */
+#cover { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:48px 24px; text-align:center; background:radial-gradient(ellipse at 50% 20%, #3a0818 0%, #140408 55%, var(--bg) 100%); position:relative; }
+#cover::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 80% 70%, rgba(139,26,42,0.15) 0%, transparent 55%); pointer-events:none; }
+.cover-badge { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--muted); border:1px solid rgba(139,26,42,0.4); padding:6px 20px; margin-bottom:48px; display:inline-block; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 0.2s forwards; }
+.cover-pre { font-family:'Cormorant Garamond',serif; font-size:clamp(18px,5vw,28px); font-weight:300; font-style:italic; color:var(--blush); display:block; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 0.5s forwards; margin-bottom:4px; }
+.cover-title { font-family:'Playfair Display',serif; font-size:clamp(44px,14vw,100px); font-weight:700; color:var(--cream); line-height:0.9; letter-spacing:-2px; display:block; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 0.7s forwards; }
+.cover-title2 { font-family:'Playfair Display',serif; font-size:clamp(32px,9vw,68px); font-weight:400; font-style:italic; color:var(--gold); display:block; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 0.9s forwards; margin-bottom:8px; }
+.cover-line { width:1px; height:60px; background:linear-gradient(to bottom, transparent, var(--crimson), transparent); margin:28px auto; opacity:0; animation:fadeIn 1s ease 1.3s forwards; }
+.cover-desc { font-size:clamp(16px,4vw,20px); font-style:italic; color:rgba(245,232,224,0.45); max-width:320px; line-height:1.8; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 1.5s forwards; margin-bottom:48px; }
+.level-badges { display:flex; gap:10px; justify-content:center; margin-bottom:40px; flex-wrap:wrap; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 1.6s forwards; }
+.level-badge { font-family:'Space Mono',monospace; font-size:8px; letter-spacing:0.2em; text-transform:uppercase; padding:5px 14px; border:1px solid rgba(139,26,42,0.3); color:var(--muted); }
+.cover-btn { background:transparent; border:1px solid var(--crimson); color:var(--cream); font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; padding:16px 40px; cursor:pointer; transition:all 0.3s; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 1.8s forwards; }
+.cover-btn:hover { background:var(--crimson); color:var(--cream); }
+
+/* NIVEL SELECTOR */
+#nivel-select { display:none; min-height:100vh; flex-direction:column; align-items:center; justify-content:center; padding:48px 24px; text-align:center; background:radial-gradient(ellipse at 50% 30%, #1a0508 0%, var(--bg) 70%); }
+.ns-tag { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.4em; color:var(--crimson); text-transform:uppercase; display:block; margin-bottom:12px; }
+.ns-title { font-family:'Playfair Display',serif; font-size:clamp(28px,8vw,52px); color:var(--cream); font-weight:700; margin-bottom:8px; }
+.ns-sub { font-size:17px; font-style:italic; color:var(--muted); margin-bottom:40px; }
+.nivel-cards { display:flex; flex-direction:column; gap:14px; width:100%; max-width:440px; }
+.nivel-card { background:rgba(255,255,255,0.03); border:1px solid rgba(139,26,42,0.2); padding:24px 20px; cursor:pointer; transition:all 0.25s; text-align:left; }
+.nivel-card:hover { border-color:var(--crimson); background:rgba(139,26,42,0.08); transform:translateX(4px); }
+.nivel-card.n1:hover { border-color:#c9906e; }
+.nivel-card.n2:hover { border-color:var(--rose); }
+.nivel-card.n3:hover { border-color:var(--crimson); }
+.nc-header { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+.nc-icon { font-size:24px; }
+.nc-name { font-family:'Playfair Display',serif; font-size:20px; font-style:italic; color:var(--cream); }
+.nc-tag { font-family:'Space Mono',monospace; font-size:8px; letter-spacing:0.2em; text-transform:uppercase; margin-left:auto; }
+.n1 .nc-tag { color:#c9906e; }
+.n2 .nc-tag { color:var(--rose); }
+.n3 .nc-tag { color:var(--crimson); }
+.nc-desc { font-size:14px; font-style:italic; color:rgba(245,232,224,0.5); line-height:1.6; }
+
+/* GAME */
+#game { display:none; min-height:100vh; flex-direction:column; background:var(--bg); }
+.game-header { padding:20px 24px 0; display:flex; justify-content:space-between; align-items:center; }
+.gh-nivel { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.3em; text-transform:uppercase; }
+.gh-count { font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); }
+.prog-bar { height:2px; background:rgba(255,255,255,0.06); margin:16px 24px 0; }
+.prog-fill { height:100%; background:linear-gradient(to right, var(--crimson), var(--gold)); transition:width 0.5s ease; }
+.turn-area { padding:12px 24px 0; }
+.turn-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(139,26,42,0.12); border:1px solid rgba(139,26,42,0.25); padding:8px 16px; }
+.turn-label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); }
+.turn-name { font-family:'Playfair Display',serif; font-size:16px; font-style:italic; color:var(--cream); }
+.card-area { flex:1; padding:20px 24px; display:flex; flex-direction:column; justify-content:center; }
+.reto-card { background:var(--surface); border:1px solid rgba(139,26,42,0.3); border-top:3px solid var(--crimson); padding:28px 22px; position:relative; min-height:200px; display:flex; flex-direction:column; justify-content:center; }
+.rc-type { font-family:'Space Mono',monospace; font-size:8px; letter-spacing:0.5em; text-transform:uppercase; color:var(--crimson); margin-bottom:16px; display:block; }
+.rc-num { position:absolute; top:12px; right:16px; font-family:'Playfair Display',serif; font-size:28px; color:rgba(139,26,42,0.08); line-height:1; }
+.rc-text { font-family:'Playfair Display',serif; font-size:clamp(18px,5vw,26px); font-style:italic; line-height:1.4; color:var(--cream); margin-bottom:16px; }
+.rc-time { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); border-top:1px solid rgba(139,26,42,0.2); padding-top:12px; margin-top:4px; }
+.card-empty { min-height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--muted); font-style:italic; font-size:18px; }
+.game-actions { display:flex; gap:12px; padding:0 24px 32px; }
+.btn-main { flex:2; background:var(--crimson); border:none; color:var(--cream); font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; padding:16px; cursor:pointer; transition:all 0.2s; }
+.btn-main:hover { background:#a82030; }
+.btn-sec { flex:1; background:transparent; border:1px solid rgba(255,255,255,0.1); color:var(--muted); font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; padding:16px; cursor:pointer; transition:all 0.2s; }
+.btn-sec:hover { border-color:var(--crimson); color:var(--cream); }
+.score-row { display:flex; gap:12px; padding:0 24px 16px; }
+.score-pill { flex:1; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); padding:12px; text-align:center; }
+.sp-name { font-family:'Space Mono',monospace; font-size:8px; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:4px; }
+.sp-num { font-family:'Playfair Display',serif; font-size:28px; color:var(--crimson); line-height:1; }
+
+/* TOAST */
+.toast { position:fixed; bottom:80px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--gold); color:var(--deep); font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; padding:12px 24px; opacity:0; transition:all 0.3s; z-index:100; pointer-events:none; white-space:nowrap; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes cardIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.card-in { animation:cardIn 0.35s ease forwards; }
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <span class="cover-badge">Solo para ustedes dos</span>
+  <span class="cover-pre">después de</span>
+  <span class="cover-title">MEDIA-</span>
+  <span class="cover-title2">noche</span>
+  <div class="cover-line"></div>
+  <p class="cover-desc">Retos para los que no tienen miedo de pedir lo que quieren.</p>
+  <div class="level-badges">
+    <span class="level-badge">🕯️ Nivel 1 — Calentando</span>
+    <span class="level-badge">🔥 Nivel 2 — Sin filtros</span>
+    <span class="level-badge">💋 Nivel 3 — Sin límites</span>
+  </div>
+  <button class="cover-btn" onclick="showScreen('nivel-select')">Elegir nivel →</button>
+</div>
+
+<div id="nivel-select">
+  <span class="ns-tag">¿Qué tan lejos van a llegar?</span>
+  <h2 class="ns-title">Elegí el nivel</h2>
+  <p class="ns-sub">Empiecen donde quieran. Suban cuando estén listos.</p>
+  <div class="nivel-cards">
+    <div class="nivel-card n1" onclick="startGame(1)">
+      <div class="nc-header">
+        <span class="nc-icon">🕯️</span>
+        <span class="nc-name">Calentando</span>
+        <span class="nc-tag">Nivel 1</span>
+      </div>
+      <p class="nc-desc">Retos sensuales, contacto físico íntimo y preguntas que encienden. Para entrar en calor juntos.</p>
+    </div>
+    <div class="nivel-card n2" onclick="startGame(2)">
+      <div class="nc-header">
+        <span class="nc-icon">🔥</span>
+        <span class="nc-name">Sin filtros</span>
+        <span class="nc-tag">Nivel 2</span>
+      </div>
+      <p class="nc-desc">Más intenso, más directo. Retos que sacan de la zona de confort y preguntas que nunca se hacen en voz alta.</p>
+    </div>
+    <div class="nivel-card n3" onclick="startGame(3)">
+      <div class="nc-header">
+        <span class="nc-icon">💋</span>
+        <span class="nc-name">Sin límites</span>
+        <span class="nc-tag">Nivel 3</span>
+      </div>
+      <p class="nc-desc">Solo para cuando la confianza está al máximo. Directo, picante y completamente sin rodeos.</p>
+    </div>
+  </div>
+</div>
+
+<div id="game">
+  <div class="game-header">
+    <span class="gh-nivel" id="gh-nivel">Nivel 1</span>
+    <span class="gh-count" id="gh-count">0 cartas</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="turn-area">
+    <div class="turn-pill">
+      <span class="turn-label">Turno:</span>
+      <span class="turn-name" id="turn-name">Jugador 1</span>
+    </div>
+  </div>
+  <div class="score-row">
+    <div class="score-pill"><span class="sp-name">J1</span><span class="sp-num" id="score-1">0</span></div>
+    <div class="score-pill"><span class="sp-name">J2</span><span class="sp-num" id="score-2">0</span></div>
+  </div>
+  <div class="card-area">
+    <div id="card-display" class="card-empty">
+      <span style="font-size:32px">🃏</span>
+      Tocá "Nueva carta" para empezar
+    </div>
+  </div>
+  <div class="game-actions">
+    <button class="btn-sec" onclick="switchTurn()">↔ Cambiar turno</button>
+    <button class="btn-sec" onclick="completeCard()">✓ Hecho (+1)</button>
+    <button class="btn-main" onclick="drawCard()">Nueva carta →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const retosByLevel = {
+  1: [
+    { type:'Reto físico', text:'Masajeá los hombros y el cuello del otro durante 3 minutos sin parar. Que haga los sonidos que quiera.', time:'⏱ 3 minutos' },
+    { type:'Pregunta íntima', text:'¿Qué parte de mi cuerpo es la que más te atrae cuando me ves por primera vez cada día?', time:'💬 Respondan los dos' },
+    { type:'Reto sensorial', text:'Con los ojos cerrados, el otro te toca el brazo, la mano y el cuello solo con la punta de los dedos. Describí lo que sentís.', time:'⏱ 2 minutos' },
+    { type:'Pregunta íntima', text:'¿Cuál es el beso que más recordás de nosotros?', time:'💬 Respondan los dos' },
+    { type:'Reto físico', text:'Besá al otro en el cuello durante 30 segundos sin parar. Sin hablar. Solo eso.', time:'⏱ 30 segundos' },
+    { type:'Pregunta íntima', text:'¿Qué lugar de tu cuerpo querés que te toque más seguido?', time:'💬 Sean específicos' },
+    { type:'Reto sensorial', text:'Susurrrale algo al oído que saben que va a hacer efecto. Sin tocarlo mientras lo decís.', time:'⏱ Ahora' },
+    { type:'Reto físico', text:'Bailá pegado/a al otro durante dos canciones completas. Sin separarse en ningún momento.', time:'⏱ 2 canciones' },
+    { type:'Pregunta íntima', text:'¿Qué es lo que más te excita de mí que nunca me dijiste directamente?', time:'💬 Sin rodeos' },
+    { type:'Reto sensorial', text:'Acariciá el cabello del otro durante 2 minutos. Lento. Sin apuro.', time:'⏱ 2 minutos' },
+    { type:'Pregunta íntima', text:'¿Qué fantasía tenés conmigo que nunca llegaste a proponerme?', time:'💬 Respondan los dos' },
+    { type:'Reto físico', text:'Mirense a los ojos mientras se dan un beso de 1 minuto completo. Sin cerrar los ojos.', time:'⏱ 1 minuto' },
+    { type:'Pregunta íntima', text:'¿Cuál fue la noche que más disfrutaron juntos? Contala con detalles.', time:'💬 El que tiene turno cuenta primero' },
+    { type:'Reto sensorial', text:'Describí en voz alta y con detalle qué te gustaría hacerle al otro esta noche. Solo con palabras.', time:'⏱ Sin límite' },
+    { type:'Reto físico', text:'Abrazate al otro por detrás y quedense así 2 minutos. Uno habla, el otro solo escucha.', time:'⏱ 2 minutos' },
+    { type:'Pregunta íntima', text:'¿Qué palabra o frase mía te paraliza cuando la escuchás?', time:'💬 Respondan los dos' },
+    { type:'Reto sensorial', text:'Besá al otro en tres lugares que no sean la boca. Que no sepa cuáles antes de que empieces.', time:'⏱ Ahora' },
+    { type:'Reto físico', text:'Acariciá la espalda del otro de arriba a abajo durante 3 minutos. Que guíe tus manos si quiere más en algún lugar.', time:'⏱ 3 minutos' },
+  ],
+  2: [
+    { type:'Sin filtros', text:'Decile exactamente qué querés que te haga esta noche. Con detalles. Sin abreviar.', time:'💬 Sin eufemismos' },
+    { type:'Reto directo', text:'Elegí una parte del cuerpo del otro y dedicate 5 minutos completos solo a esa parte.', time:'⏱ 5 minutos' },
+    { type:'Pregunta directa', text:'¿Qué es lo más atrevido que quisiste proponerme y nunca te animaste?', time:'💬 Esta vez sí' },
+    { type:'Reto directo', text:'Fotografiá al otro en la pose que más te gusta. Solo para ustedes. Sin publicar en ningún lado.', time:'⏱ Ahora' },
+    { type:'Sin filtros', text:'Describí en detalle qué te gustaría que el otro hiciera en los próximos 10 minutos.', time:'💬 Con precisión' },
+    { type:'Reto directo', text:'Quítenle una prenda al otro. Lento. Sin apuro. Quien saca la prenda decide cuál.', time:'⏱ Ahora' },
+    { type:'Pregunta directa', text:'¿Qué posición querés explorar que todavía no probaron?', time:'💬 Respondan los dos' },
+    { type:'Sin filtros', text:'Mandá un mensaje de texto al otro describiendo lo que pensás hacer cuando terminen el juego.', time:'⏱ Ahora mismo' },
+    { type:'Reto directo', text:'Por 3 minutos, el que tiene turno hace lo que quiera. El otro no puede decir nada — solo recibir.', time:'⏱ 3 minutos' },
+    { type:'Pregunta directa', text:'¿Qué es lo que más te gusta cuando yo tomo el control?', time:'💬 Sin rodeos' },
+    { type:'Sin filtros', text:'Contá una fantasía completa con el otro como protagonista. Con principio, desarrollo y final.', time:'💬 Sin saltear partes' },
+    { type:'Reto directo', text:'El que tiene turno elige una canción y la bailan pegados sin ropa de cintura para arriba.', time:'⏱ Una canción' },
+    { type:'Pregunta directa', text:'¿Qué cosa que hacemos en la intimidad querés que hagamos más seguido?', time:'💬 Pidan lo que quieren' },
+    { type:'Sin filtros', text:'Decile al otro qué sonido tuyo es el que más te excita.', time:'💬 Sean honestos' },
+    { type:'Reto directo', text:'Masaje completo: 5 minutos en la parte delantera, 5 en la trasera. Sin saltear ninguna zona.', time:'⏱ 10 minutos' },
+    { type:'Pregunta directa', text:'Si pudieras cambiar una sola cosa de nuestra vida íntima, ¿qué sería?', time:'💬 Sin herir, con honestidad' },
+    { type:'Sin filtros', text:'El que tiene turno da una orden. El otro la cumple sin preguntar. La orden tiene que ser ejecutable en este momento.', time:'⏱ Ahora' },
+    { type:'Reto directo', text:'Beso de 2 minutos continuos. El que para primero pierde un punto.', time:'⏱ 2 minutos' },
+  ],
+  3: [
+    { type:'Sin límites', text:'Esta noche, el que tiene turno decide todo durante los próximos 15 minutos. El otro acepta.', time:'⏱ 15 minutos' },
+    { type:'Deseo directo', text:'Pedí algo que nunca pediste. Algo que siempre quisiste probar. Sin eufemismos.', time:'💬 Esta es la oportunidad' },
+    { type:'Sin límites', text:'Escriban juntos las reglas de su próxima noche. Sin límites, sin censura. Que quede en papel.', time:'💬 Sean detallados' },
+    { type:'Deseo directo', text:'¿Cuál es tu fantasía más intensa conmigo? Contala entera. Sin saltear nada.', time:'💬 Toda la historia' },
+    { type:'Sin límites', text:'El que tiene turno vendal los ojos al otro y durante 5 minutos hace lo que quiere. El otro solo recibe.', time:'⏱ 5 minutos' },
+    { type:'Deseo directo', text:'Dile al otro exactamente dónde y cómo querés que te toque. Guía sus manos mientras lo decís.', time:'⏱ Ahora' },
+    { type:'Sin límites', text:'Elijan un lugar de la casa que nunca usaron para estar juntos. Úsenlo ahora.', time:'⏱ Ahora mismo' },
+    { type:'Deseo directo', text:'¿Qué cosa tuya querés que el otro explore más? Seán completamente específicos.', time:'💬 Sin vergüenza' },
+    { type:'Sin límites', text:'El que tiene turno manda. El otro obedece durante 10 minutos. Sin preguntas, sin negociaciones.', time:'⏱ 10 minutos' },
+    { type:'Deseo directo', text:'Pronúnciale al oído la frase que más efecto hace en el otro. Que sea la que saben que funciona.', time:'⏱ Ahora' },
+    { type:'Sin límites', text:'Filmen 30 segundos de algo que los dos quieran recordar. Solo para ustedes.', time:'⏱ 30 segundos' },
+    { type:'Deseo directo', text:'¿Cuál es el límite que todavía no cruzaron juntos y que los dos querrían cruzar?', time:'💬 Solo si los dos quieren' },
+    { type:'Sin límites', text:'Propongan algo que nunca hicieron. Si los dos dicen sí, lo hacen ahora. Si alguno dice no, siguiente carta.', time:'⏱ Decisión ahora' },
+    { type:'Deseo directo', text:'¿Qué es lo más salvaje que soñaste conmigo? Contalo completo.', time:'💬 Toda la historia' },
+    { type:'Sin límites', text:'El juego terminó. Lo que pase de acá en adelante es solo de ustedes. Sin cartas, sin reglas.', time:'♾ Sin límite' },
+  ]
+};
+
+let gs = { level:1, turn:1, scores:[0,0], cardsPlayed:0, used:[], lastCard:false };
+
+function showScreen(id) {
+  ['cover','nivel-select','game'].forEach(s=>{ const el=document.getElementById(s); if(el) el.style.display='none'; });
+  const t=document.getElementById(id);
+  if(t){ t.style.display='flex'; t.style.flexDirection='column'; window.scrollTo(0,0); }
+}
+
+function startGame(level) {
+  gs={ level, turn:1, scores:[0,0], cardsPlayed:0, used:[], lastCard:false };
+  const labels={ 1:'🕯️ Nivel 1 — Calentando', 2:'🔥 Nivel 2 — Sin filtros', 3:'💋 Nivel 3 — Sin límites' };
+  document.getElementById('gh-nivel').textContent=labels[level];
+  document.getElementById('gh-nivel').style.color=level===1?'#c9906e':level===2?'#c4404a':'#8b1a2a';
+  updateUI();
+  showScreen('game');
+}
+
+function drawCard() {
+  const pool=retosByLevel[gs.level];
+  const available=pool.filter((_,i)=>!gs.used.includes(i));
+  if(available.length===0){ gs.used=[]; return drawCard(); }
+  const ridx=pool.indexOf(available[Math.floor(Math.random()*available.length)]);
+  gs.used.push(ridx);
+  gs.lastCard=true;
+  gs.cardsPlayed++;
+  const c=pool[ridx];
+  const d=document.getElementById('card-display');
+  d.className='reto-card card-in';
+  d.innerHTML=`<span class="rc-type">— ${c.type} —</span><span class="rc-num">${String(gs.cardsPlayed).padStart(2,'0')}</span><div class="rc-text">"${c.text}"</div><div class="rc-time">${c.time}</div>`;
+  document.getElementById('prog-fill').style.width=(gs.used.length/pool.length*100)+'%';
+  updateUI();
+}
+
+function completeCard() {
+  if(!gs.lastCard) return;
+  gs.scores[gs.turn-1]++;
+  showToast(`+1 para J${gs.turn} 🔥`);
+  gs.lastCard=false;
+  switchTurn();
+}
+
+function switchTurn() {
+  gs.turn=gs.turn===1?2:1;
+  updateUI();
+}
+
+function updateUI() {
+  document.getElementById('turn-name').textContent=`Jugador ${gs.turn}`;
+  document.getElementById('score-1').textContent=gs.scores[0];
+  document.getElementById('score-2').textContent=gs.scores[1];
+  document.getElementById('gh-count').textContent=`${gs.cardsPlayed} cartas`;
+}
+
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+</script>
+</body>
+</html>
+
